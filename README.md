@@ -1,17 +1,35 @@
-# emv
+# Electro Meca View
 
-Electro Meca View : vues eclatees generiques, arborescence pieces, codes defaut OBD
+Application Flutter en français, utilisable hors ligne, pour comprendre et
+suivre sa voiture ou sa moto : vues éclatées, codes défaut OBD, voyants, guides
+de diagnostic, carnet d'entretien, dépenses, pré-contrôle technique et
+assistant.
 
-## Getting Started
+Contenus génériques rédigés par l'éditeur : l'application ne remplace pas un
+professionnel.
 
-This project is a starting point for a Flutter application.
+## Développer
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Organisation
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `lib/` : code, un dossier par fonction ; thème dans `lib/theme.dart`
+- `assets/data/`, `assets/views/`, `assets/lights/` : contenus
+- `test/` : tests
+- `codemagic.yaml` : construction et envoi vers l'App Store
+- `web/privacy.html` : politique de confidentialité, à garder identique sur le
+  fond à `privacyText` dans `lib/screens/profile.dart`
+
+## Avant publication
+
+- Remplacer l'adresse provisoire `contactEmail` dans `lib/config.dart` et dans
+  `web/privacy.html`.
+- `plateBackendUrl` vide : seule l'identification par VIN est proposée. Avant
+  de renseigner cette adresse, mettre à jour les deux politiques de
+  confidentialité.
