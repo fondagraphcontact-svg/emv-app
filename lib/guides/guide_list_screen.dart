@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data.dart';
 import '../models.dart';
 import '../theme.dart';
+import '../widgets/empty_state.dart';
 import 'guide_assets.dart';
 import 'guide_models.dart';
 
@@ -79,8 +80,15 @@ class _GuideListScreenState extends State<GuideListScreen> {
           Expanded(
             child: shown.isEmpty
                 ? const Center(
-                    child: Text('Aucun guide trouvé',
-                        style: TextStyle(color: Colors.white60)))
+                    child: SingleChildScrollView(
+                      child: EmptyState(
+                        icon: Icons.search_off,
+                        title: 'Aucun guide trouvé',
+                        message: 'Décrivez le symptôme en un ou deux mots : '
+                            'fumée, bruit, frein…',
+                      ),
+                    ),
+                  )
                 : ListView.builder(
                     itemCount: shown.length,
                     itemBuilder: (context, i) {

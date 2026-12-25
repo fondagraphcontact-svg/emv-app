@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../state.dart';
 import '../theme.dart';
+import '../widgets/empty_state.dart';
 import 'light_assets.dart';
 import 'light_icon.dart';
 import 'light_models.dart';
@@ -94,8 +95,15 @@ class _LightsScreenState extends State<LightsScreen> {
             Expanded(
               child: lights.isEmpty
                   ? const Center(
-                      child: Text('Aucun voyant ne correspond',
-                          style: TextStyle(color: Colors.white60)))
+                      child: SingleChildScrollView(
+                        child: EmptyState(
+                          icon: Icons.search_off,
+                          title: 'Aucun voyant ne correspond',
+                          message: 'Essayez un autre mot, ou retirez un filtre '
+                              'de couleur ou de catégorie.',
+                        ),
+                      ),
+                    )
                   : GridView.builder(
                       padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
                       gridDelegate:
@@ -136,7 +144,7 @@ class _LightsScreenState extends State<LightsScreen> {
       height: 96,
       child: Column(children: [
         SizedBox(
-          height: 44,
+          height: 48,
           child: ListView(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -153,7 +161,7 @@ class _LightsScreenState extends State<LightsScreen> {
           ),
         ),
         SizedBox(
-          height: 44,
+          height: 48,
           child: ListView(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -182,7 +190,7 @@ class _LightTile extends StatelessWidget {
       margin: EdgeInsets.zero,
       child: InkWell(
         key: Key('light-${light.id}'),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(EmvShape.card),
         onTap: () => Navigator.of(context).push(LightScreen.route(light)),
         child: Padding(
           padding: const EdgeInsets.all(8),
@@ -197,12 +205,12 @@ class _LightTile extends StatelessWidget {
                   style: const TextStyle(fontSize: 13)),
             ),
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(Icons.circle, size: 9, color: u),
+              Icon(Icons.circle, size: 10, color: u),
               const SizedBox(width: 4),
               Flexible(
                 child: Text(urgencyLabels[light.urgency]!,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 11, color: u)),
+                    style: TextStyle(fontSize: 12, color: u)),
               ),
             ]),
           ]),

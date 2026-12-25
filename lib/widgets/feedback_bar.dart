@@ -6,8 +6,8 @@ import '../config.dart';
 import '../state.dart';
 import '../theme.dart';
 
-/// Retour sur une fiche : vote 👍/👎 conservé sur l'appareil, et signalement
-/// d'erreur par e-mail pré-rempli (aucune collecte côté serveur).
+/// Retour sur une fiche : vote utile / pas utile conservé sur l'appareil, et
+/// signalement d'erreur par e-mail pré-rempli (aucune collecte côté serveur).
 class FeedbackBar extends StatelessWidget {
   /// `dtc`, `piece`, `vue` ou `guide`.
   final String type;
@@ -53,17 +53,19 @@ class FeedbackBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final vote = state.feedbackVote(_key);
-    Widget voteButton(int value, String emoji, String tooltip) => IconButton(
+    Widget voteButton(
+            int value, IconData icon, IconData selected, String tooltip) =>
+        IconButton(
           key: Key('feedback-$value'),
           tooltip: tooltip,
           isSelected: vote == value,
-          visualDensity: VisualDensity.compact,
           style: IconButton.styleFrom(
             backgroundColor: vote == value
                 ? EmvColors.accent.withValues(alpha: 0.25)
                 : null,
           ),
-          icon: Text(emoji, style: const TextStyle(fontSize: 18)),
+          icon: Icon(icon, size: 20),
+          selectedIcon: Icon(selected, size: 20),
           onPressed: () =>
               state.setFeedbackVote(_key, vote == value ? 0 : value),
         );
@@ -76,12 +78,12 @@ class FeedbackBar extends StatelessWidget {
         children: [
           Text(vote == 0 ? 'Cette fiche vous a aidé ?' : 'Merci pour votre avis',
               style: const TextStyle(color: Colors.white70, fontSize: 13)),
-          voteButton(1, '👍', 'Utile'),
-          voteButton(-1, '👎', 'Pas utile'),
+          voteButton(1, Icons.thumb_up_outlined, Icons.thumb_up, 'Utile'),
+          voteButton(-1, Icons.thumb_down_outlined, Icons.thumb_down,
+              'Pas utile'),
           const Text('·', style: TextStyle(color: Colors.white38)),
           TextButton(
             key: const Key('feedback-report'),
-            style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
             onPressed: () => _report(context),
             child: const Text('Signaler une erreur'),
           ),

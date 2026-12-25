@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../theme.dart';
 import 'chatbot_engine.dart';
 
 class _ChatColors {
-  static const accent = Color(0xFFFF8A00);
-  static const background = Color(0xFF121417);
-  static const botBubble = Color(0xFF1C1F24);
-  static const userBubble = Color(0xFF3A2A12);
-  static const surfaceHigh = Color(0xFF262A31);
-  static const muted = Color(0xFFB8BDC5);
+  static const accent = EmvColors.accent;
+  static const background = EmvColors.background;
+  static const botBubble = EmvColors.surface;
+  static const userBubble = EmvColors.partFill;
+  static const surfaceHigh = EmvColors.surfaceHigh;
+  static const muted = Color(0xFFC3D3EC);
   static const warning = Color(0xFFF2C94C);
 }
 
@@ -171,7 +172,7 @@ class _ChatbotScreenState extends State<ChatbotScreen> {
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Text(
             'Informatif : ne remplace pas le diagnostic d\'un professionnel.',
-            style: TextStyle(color: _ChatColors.muted, fontSize: 11),
+            style: TextStyle(color: _ChatColors.muted, fontSize: 12),
           ),
         ),
         SafeArea(
@@ -383,7 +384,6 @@ class _BotBubble extends StatelessWidget {
                         foregroundColor: _ChatColors.accent,
                         side: const BorderSide(color: _ChatColors.accent),
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                        visualDensity: VisualDensity.compact,
                       ),
                       onPressed: () => onAction(a),
                       icon: Icon(_icon(a.type), size: 16),

@@ -467,6 +467,6 @@ class _Disclaimer extends StatelessWidget {
   Widget build(BuildContext context) => const Text(
         'Guide générique : il oriente le diagnostic mais ne remplace pas '
         'l\'avis d\'un professionnel ni la documentation du constructeur.',
-        style: TextStyle(color: Colors.white38, fontSize: 12),
+        style: TextStyle(color: Colors.white70, fontSize: 12),
       );
 }

@@ -49,7 +49,7 @@ class InsightsSection extends StatelessWidget {
       for (final i in items) _InsightTile(insight: i, vehicle: vehicle),
       const SizedBox(height: 6),
       const Text(insightsCaution,
-          style: TextStyle(color: Colors.white54, fontSize: 12)),
+          style: TextStyle(color: Colors.white70, fontSize: 12)),
     ]);
   }
 }
@@ -135,7 +135,7 @@ class _InsightTile extends StatelessWidget {
                   style: const TextStyle(color: EmvColors.accent, fontSize: 12)),
             ]),
           ),
-          const Icon(Icons.chevron_right, size: 18, color: Colors.white54),
+          const Icon(Icons.chevron_right, size: 18, color: Colors.white70),
         ]),
       ),
     );

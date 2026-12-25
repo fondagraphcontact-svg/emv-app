@@ -246,7 +246,7 @@ class _ReportScreenState extends State<ReportScreen> {
         ]),
         const SizedBox(height: 16),
         const Text(reportDisclaimer,
-            style: TextStyle(color: Colors.white38, fontSize: 12)),
+            style: TextStyle(color: Colors.white70, fontSize: 12)),
       ]),
     );
   }

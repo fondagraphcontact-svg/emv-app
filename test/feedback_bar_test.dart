@@ -27,7 +27,7 @@ void main() {
     return state;
   }
 
-  testWidgets('vote local 👍 / 👎 basculable et persistant', (tester) async {
+  testWidgets('vote local utile / pas utile basculable et persistant', (tester) async {
     final state = await pumpBar(tester);
     expect(find.text('Cette fiche vous a aidé ?'), findsOneWidget);
 

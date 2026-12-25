@@ -94,7 +94,7 @@ class ModelSheetScreen extends StatelessWidget {
             padding: EdgeInsets.all(8),
             child: Text(modelDisclaimer,
                 key: Key('model-disclaimer'),
-                style: TextStyle(color: Colors.white54, fontSize: 12)),
+                style: TextStyle(color: Colors.white70, fontSize: 12)),
           ),
         ],
       ),

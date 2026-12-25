@@ -54,7 +54,6 @@ class AppState extends ChangeNotifier {
         ?RecentDtc.tryParse(s)
     ];
     _feedback = _intMap(prefs.getString(_kFeedback));
-    if (_current != null) _tab = AppTab.views;
   }
 
   static Vehicle? _decode(String? raw) {

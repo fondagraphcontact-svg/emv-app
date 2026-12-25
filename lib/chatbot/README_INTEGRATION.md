@@ -1,11 +1,11 @@
 # Assistant (onglet 5) — intégration
 
-Module isolé, hors ligne, sans réseau ni IA externe. Il ne dépend d'aucun fichier de `lib/` hors `lib/chatbot/`.
+Module isolé, hors ligne, sans réseau ni IA externe. Il ne dépend d'aucun fichier de `lib/` hors `lib/chatbot/`, sauf `lib/theme.dart` (couleurs).
 
 | Fichier | Rôle |
 |---|---|
 | `chatbot_engine.dart` | Moteur pur Dart (aucun import Flutter) : normalisation, DTC, pièces, véhicules, intentions, filtrage carburant/FAP/moto. |
-| `chatbot_screen.dart` | UI chat (bulles sombre/orange, saisie, chips, boutons d'action). Tout passe par des callbacks. |
+| `chatbot_screen.dart` | UI chat (bulles bleu/orange, saisie, chips, boutons d'action). Tout passe par des callbacks. |
 | `chatbot_assets.dart` | `loadChatbotEngine([AssetBundle])` : charge `assets/data/{chatbot_kb,tree,dtc,vehicles}.json`. |
 | `assets/data/chatbot_kb.json` | 128 intentions FR (déjà couvert par `assets/data/` dans pubspec). |
 | `test/chatbot_engine_test.dart` | Tests du moteur + un test widget. |

@@ -177,7 +177,7 @@ class _PrecheckScreenState extends State<PrecheckScreen> {
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                     child: Text(data.disclaimer,
                         style: const TextStyle(
-                            color: Colors.white54, fontSize: 12)),
+                            color: Colors.white70, fontSize: 12)),
                   ),
                 ],
               );
@@ -235,7 +235,7 @@ class PrecheckSummaryCard extends StatelessWidget {
             const SizedBox(height: 10),
             const Text(
                 'Un point critique est à voir : faites-le réparer avant de rouler.',
-                style: TextStyle(color: Color(0xFFE5484D))),
+                style: TextStyle(color: EmvColors.danger)),
           ],
           const SizedBox(height: 10),
           const Text(precheckCaution,
@@ -358,7 +358,7 @@ class PrecheckPointTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text('Défaillance ${point.level}',
-                style: TextStyle(color: color, fontSize: 11)),
+                style: const TextStyle(fontSize: 12)),
           ),
         ]),
         const SizedBox(height: 4),

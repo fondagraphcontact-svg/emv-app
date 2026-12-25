@@ -5,6 +5,7 @@ import '../data.dart';
 import '../models.dart';
 import '../state.dart';
 import '../theme.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/engine_sheet.dart';
 import '../widgets/exploded_view.dart';
 import '../widgets/feedback_bar.dart';
@@ -83,9 +84,12 @@ class _ViewList extends StatelessWidget {
           key: const Key('views-generic'),
         ),
         if (generic.isEmpty)
-          const Padding(
-            padding: EdgeInsets.all(32),
-            child: Center(child: Text('Aucune vue disponible')),
+          EmptyState(
+            icon: Icons.view_in_ar_outlined,
+            title: 'Aucune vue disponible',
+            message: 'Aucune vue éclatée n\'existe encore pour ce véhicule.',
+            actionLabel: 'Changer de véhicule',
+            onAction: () => state.selectTab(AppTab.vehicle),
           ),
         for (final (category, views) in groups)
           ExpansionTile(
@@ -212,7 +216,7 @@ class _PartTile extends StatelessWidget {
         trailing: part.dtc.isEmpty
             ? null
             : Text('${part.dtc.length} code${part.dtc.length > 1 ? 's' : ''}',
-                style: const TextStyle(color: Colors.white54)),
+                style: const TextStyle(color: Colors.white70)),
         onTap: () => showPartSheet(context, part.slug),
       );
 }
@@ -283,7 +287,7 @@ class _ViewDetailState extends State<ViewDetail> {
             ),
             const SizedBox(height: 6),
             SizedBox(
-              height: 40,
+              height: 48,
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 8),

@@ -90,7 +90,7 @@ class EngineSheet extends StatelessWidget {
         const SizedBox(height: 16),
         const Text(engineDisclaimer,
             key: Key('engine-disclaimer'),
-            style: TextStyle(color: Colors.white54, fontSize: 12)),
+            style: TextStyle(color: Colors.white70, fontSize: 12)),
       ],
     );
   }

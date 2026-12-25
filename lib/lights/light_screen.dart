@@ -114,7 +114,7 @@ class LightScreen extends StatelessWidget {
           const Text(
             'Pictogramme EMV schématique : la forme et la couleur exactes varient selon le véhicule, la notice fait foi. '
             'Information générique : ne remplace pas le diagnostic d\'un professionnel.',
-            style: TextStyle(color: Colors.white38, fontSize: 12),
+            style: TextStyle(color: Colors.white70, fontSize: 12),
           ),
           FeedbackBar(type: 'voyant', id: light.id),
         ],
