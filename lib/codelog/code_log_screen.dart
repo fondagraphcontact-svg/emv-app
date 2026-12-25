@@ -61,7 +61,6 @@ class CodeLogTile extends StatelessWidget {
         final open = v == null ? 0 : store.openFor(v.id).length;
         final all = v == null ? 0 : store.entriesFor(v.id).length;
         return Card(
-          margin: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           child: ListTile(
             key: const Key('codelog-tile'),
             leading: const Icon(Icons.fact_check_outlined,
@@ -128,7 +127,7 @@ class CodeLogScreen extends StatelessWidget {
                   child: Text(
                     'Codes saisis à la main, conservés uniquement sur cet '
                     'appareil. Un code effacé peut revenir si la cause reste.',
-                    style: TextStyle(color: Colors.white38, fontSize: 12),
+                    style: TextStyle(color: Colors.white70, fontSize: 12),
                   ),
                 ),
               ]);

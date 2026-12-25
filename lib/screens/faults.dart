@@ -14,6 +14,7 @@ import '../precheck/precheck_screen.dart';
 import '../report/report_screen.dart';
 import '../state.dart';
 import '../theme.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/feedback_bar.dart';
 import '../widgets/part_sheet.dart';
 
@@ -26,6 +27,13 @@ class FaultsScreen extends StatefulWidget {
 
 class _FaultsScreenState extends State<FaultsScreen> {
   String _query = '';
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -41,61 +49,76 @@ class _FaultsScreenState extends State<FaultsScreen> {
             Tab(key: Key('tab-guides'), text: 'Guides'),
           ]),
         ),
-        body: Column(children: [
-          const LightsEntryCard(),
-          const PrecheckEntryCard(),
-          Expanded(
-            child: TabBarView(children: [
-              _codes(results),
-              GuideListScreen(
-                vehicle: state.current,
-                onOpen: (g) => openGuide(context, g),
-              ),
-            ]),
+        body: TabBarView(children: [
+          _codes(results),
+          GuideListScreen(
+            vehicle: state.current,
+            onOpen: (g) => openGuide(context, g),
           ),
         ]),
       ),
     );
   }
 
+  /// Le champ reste fixe et les cartes s'effacent pendant la recherche : sur
+  /// un petit écran, clavier ouvert, il reste ainsi de la place aux résultats.
   Widget _codes(List<Dtc> results) {
+    final searching = _query.trim().isNotEmpty;
     return Column(children: [
-        const CodeLogTile(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-          child: TextField(
-            key: const Key('dtc-search'),
-            textInputAction: TextInputAction.search,
-            decoration: const InputDecoration(
-              prefixIcon: Icon(Icons.search),
-              hintText: 'Code (P0301) ou mot (raté, catalyseur…)',
-            ),
-            onChanged: (v) => setState(() => _query = v),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
+        child: TextField(
+          key: const Key('dtc-search'),
+          controller: _search,
+          textInputAction: TextInputAction.search,
+          decoration: const InputDecoration(
+            prefixIcon: Icon(Icons.search),
+            hintText: 'Code (P0301) ou mot (raté, catalyseur…)',
           ),
+          onChanged: (v) => setState(() => _query = v),
         ),
-        Expanded(
-          child: results.isEmpty
-              ? const Center(
-                  child: Text('Aucun code trouvé',
-                      style: TextStyle(color: Colors.white60)))
-              : ListView.builder(
-                  itemCount: results.length,
-                  itemBuilder: (context, i) {
-                    final d = results[i];
-                    return ListTile(
-                      leading: DtcCodeBadge(dtc: d),
-                      title: Text(d.title.isEmpty ? d.code : d.title),
-                      subtitle: d.system.isEmpty
-                          ? null
-                          : Text(systemLabel(d.system)),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () =>
-                          Navigator.of(context).push(DtcScreen.route(d)),
-                    );
-                  },
+      ),
+      Expanded(
+        child: CustomScrollView(
+          // Une nouvelle recherche repart du haut de la liste.
+          key: ValueKey('dtc-list-$_query'),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          slivers: [
+            if (!searching)
+              SliverList.list(children: const [
+                LightsEntryCard(),
+                PrecheckEntryCard(),
+                CodeLogTile(),
+                SizedBox(height: 8),
+              ]),
+            if (results.isEmpty)
+              const SliverToBoxAdapter(
+                child: EmptyState(
+                  icon: Icons.search_off,
+                  title: 'Aucun code trouvé',
+                  message: 'Vérifiez le code (une lettre et quatre caractères, '
+                      'ex. P0301) ou essayez un mot : raté, catalyseur…',
                 ),
+              )
+            else
+              SliverList.builder(
+                itemCount: results.length,
+                itemBuilder: (context, i) {
+                  final d = results[i];
+                  return ListTile(
+                    leading: DtcCodeBadge(dtc: d),
+                    title: Text(d.title.isEmpty ? d.code : d.title),
+                    subtitle:
+                        d.system.isEmpty ? null : Text(systemLabel(d.system)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(context).push(DtcScreen.route(d)),
+                  );
+                },
+              ),
+          ],
         ),
-      ]);
+      ),
+    ]);
   }
 }
 
@@ -256,7 +279,7 @@ class _DtcScreenState extends State<DtcScreen> {
           const SizedBox(height: 24),
           const Text(
             'Information générique : ne remplace pas le diagnostic d\'un professionnel.',
-            style: TextStyle(color: Colors.white38, fontSize: 12),
+            style: TextStyle(color: Colors.white70, fontSize: 12),
           ),
           FeedbackBar(type: 'dtc', id: dtc.code),
         ],

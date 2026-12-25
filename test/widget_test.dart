@@ -1,6 +1,7 @@
 import 'package:emv/chatbot/chatbot_engine.dart';
 import 'package:emv/chatbot/chatbot_screen.dart';
 import 'package:emv/data.dart';
+import 'package:emv/lights/light_assets.dart';
 import 'package:emv/main.dart';
 import 'package:emv/screens/assistant.dart';
 import 'package:emv/screens/faults.dart';
@@ -18,6 +19,7 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     data = await AppData.load(rootBundle);
     await sharedChatbotEngine();
+    await loadLights();
   });
 
   Future<AppState> makeState({bool accepted = true}) async {
@@ -52,6 +54,50 @@ void main() {
     await tester.pumpAndSettle();
     expect(state.current?.make, make.name);
     expect(state.saved, isNotEmpty);
+    expect(find.byKey(const Key('home-codes')), findsOneWidget);
+  });
+
+  testWidgets('accueil : véhicule en tête et raccourcis', (tester) async {
+    final state = await makeState();
+    final v = data.searchVehicles('', limit: 1).first;
+    await state.setVehicle(v);
+    await tester.pumpWidget(EmvApp(state: state));
+    await tester.pumpAndSettle();
+    expect(state.tab, AppTab.vehicle);
+    expect(find.text(v.title), findsWidgets);
+
+    await tester.tap(find.byKey(const Key('home-lights')));
+    await tester.pumpAndSettle();
+    expect(find.text('Voyants du tableau de bord'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('vehicle-maintenance')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('maintenance-add')), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('home-codes')));
+    await tester.pumpAndSettle();
+    expect(state.tab, AppTab.faults);
+  });
+
+  testWidgets('Diagnostic : la recherche laisse la place aux résultats',
+      (tester) async {
+    final state = await makeState();
+    await tester.pumpWidget(EmvApp(state: state));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Diagnostic'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('lights-entry')), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('dtc-search')), 'P0301');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('lights-entry')), findsNothing);
+    expect(find.byType(DtcCodeBadge), findsWidgets);
+    await tester.enterText(find.byKey(const Key('dtc-search')), '');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('lights-entry')), findsOneWidget);
   });
 
   testWidgets('fiche DTC : Voir les pièces ouvre la vue', (tester) async {
