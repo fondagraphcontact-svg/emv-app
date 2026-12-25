@@ -78,18 +78,19 @@ void main() {
   String message(WidgetTester tester) =>
       tester.widget<Text>(find.byKey(const Key('identify-message'))).data!;
 
-  testWidgets('écran Véhicule : plaque sans backend → service non configuré',
+  testWidgets('écran Véhicule : sans backend, seul le VIN est proposé',
       (tester) async {
     final state = await makeState();
     await tester.pumpWidget(EmvApp(state: state));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Identifier mon véhicule'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('plate-field')), findsOneWidget);
-    await submit(tester, 'plate-field', 'ab123cd');
-    expect(message(tester), contains('service non configuré'));
-    final field = tester.widget<TextField>(find.byKey(const Key('plate-field')));
-    expect(field.controller!.text, 'AB-123-CD');
+    expect(find.byKey(const Key('plate-field')), findsNothing);
+    expect(find.text('Plaque'), findsNothing);
+    expect(find.textContaining('bientôt'), findsNothing);
+    expect(find.byKey(const Key('vin-field')), findsOneWidget);
+    await submit(tester, 'vin-field', 'VF1BZOB0644123456');
+    expect(message(tester), contains('I, O ni Q'));
   });
 
   testWidgets('plaque invalide : message, pas d\'appel réseau', (tester) async {

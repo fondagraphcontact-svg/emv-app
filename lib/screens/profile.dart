@@ -11,6 +11,7 @@ import '../report/report_screen.dart';
 import '../state.dart';
 import '../theme.dart';
 import '../widgets/disclaimer.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/part_sheet.dart';
 
 const appVersion = '1.0.0';
@@ -34,12 +35,11 @@ const privacyText =
     'd\'entretien, codes défaut saisis (journal « Mes codes relevés »), '
     'dépenses saisies (montants, catégories, kilométrages), '
     'cases cochées du pré-contrôle technique, '
-    'préférences et rappels. Elles sont effaçables depuis cet écran '
-    'ou en désinstallant l\'application.\n\n'
+    'préférences et rappels. Véhicules, interventions, codes et dépenses se '
+    'suppriment depuis leur écran ; '
+    'désinstaller l\'application efface tout.\n\n'
     'VIN : décodé sur l\'appareil à partir d\'une table publique, jamais envoyé. '
-    'Plaque d\'immatriculation : service non actif dans cette version ; en cas '
-    'd\'activation, la plaque sera transmise à un prestataire d\'identification '
-    'sans conservation côté EMV, et cette politique sera mise à jour.\n\n'
+    'L\'application ne demande pas la plaque d\'immatriculation.\n\n'
     'Rapport PDF et e-mails : générés sur l\'appareil et transmis par vos '
     'propres applications de partage.\n\n'
     'Notifications : rappels locaux, aucun serveur.\n\n'
@@ -58,9 +58,13 @@ class ProfileScreen extends StatelessWidget {
       body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
         const _Header('Mes véhicules'),
         if (state.saved.isEmpty)
-          const ListTile(
-            title: Text('Aucun véhicule enregistré'),
-            subtitle: Text('Choisissez un véhicule dans l\'onglet Véhicule.'),
+          EmptyState(
+            icon: Icons.garage_outlined,
+            title: 'Aucun véhicule enregistré',
+            message: 'Choisissez le vôtre : les vues, les codes et le carnet '
+                's\'y adaptent.',
+            actionLabel: 'Choisir un véhicule',
+            onAction: () => state.selectTab(AppTab.vehicle),
           ),
         for (final v in state.saved)
           ListTile(
@@ -107,7 +111,12 @@ class ProfileScreen extends StatelessWidget {
         ),
         const _Header('Pièces favorites'),
         if (favorites.isEmpty)
-          const ListTile(title: Text('Aucune pièce favorite')),
+          const ListTile(
+            leading: Icon(Icons.star_outline),
+            title: Text('Aucune pièce favorite'),
+            subtitle: Text('Touchez l\'étoile d\'une fiche pièce pour la '
+                'retrouver ici.'),
+          ),
         for (final slug in favorites)
           ListTile(
             leading: const Icon(Icons.star, color: EmvColors.accent),
@@ -115,12 +124,6 @@ class ProfileScreen extends StatelessWidget {
             subtitle: Text(data.part(slug)?.breadcrumb ?? ''),
             onTap: () => showPartSheet(context, slug),
           ),
-        const _Header('Réglages'),
-        const ListTile(
-          leading: Icon(Icons.language),
-          title: Text('Langue'),
-          subtitle: Text('Français (anglais bientôt disponible)'),
-        ),
         const _Header('Informations'),
         ListTile(
           leading: const Icon(Icons.warning_amber_rounded),

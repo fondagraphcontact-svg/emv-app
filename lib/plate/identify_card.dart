@@ -11,8 +11,9 @@ import 'vin_decoder.dart';
 
 enum IdentifyMode { plate, vin }
 
-/// "Identifier mon véhicule" block of the Véhicule screen: plate lookup via
-/// our backend, or offline VIN decoding that prefills the manual search.
+/// "Identifier mon véhicule" block of the Véhicule screen: offline VIN
+/// decoding that prefills the manual search and, only when a backend is
+/// configured, plate lookup.
 class IdentifyVehicleCard extends StatefulWidget {
   final PlateLookupService? lookup;
   final VinDecoder? vinDecoder;
@@ -34,7 +35,8 @@ class IdentifyVehicleCard extends StatefulWidget {
 class _IdentifyVehicleCardState extends State<IdentifyVehicleCard> {
   final _controller = TextEditingController();
   late final PlateLookupService _lookup = widget.lookup ?? HttpPlateLookup();
-  IdentifyMode _mode = IdentifyMode.plate;
+  late IdentifyMode _mode =
+      _lookup.isConfigured ? IdentifyMode.plate : IdentifyMode.vin;
   bool _busy = false;
   String? _message;
   bool _isError = false;
@@ -194,35 +196,40 @@ class _IdentifyVehicleCardState extends State<IdentifyVehicleCard> {
   @override
   Widget build(BuildContext context) {
     final plate = _mode == IdentifyMode.plate;
+    final plateAvailable = _lookup.isConfigured;
     return Card(
       key: const Key('identify-card'),
       child: ExpansionTile(
         initiallyExpanded: widget.initiallyExpanded,
         leading: const Icon(Icons.badge_outlined, color: EmvColors.accent),
         title: const Text('Identifier mon véhicule'),
-        subtitle: const Text('Par plaque ou par VIN'),
+        subtitle: Text(plateAvailable
+            ? 'Par plaque ou par VIN'
+            : 'Avec le VIN (carte grise, case E), hors ligne'),
         childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
         children: [
-          SegmentedButton<IdentifyMode>(
-            showSelectedIcon: false,
-            segments: const [
-              ButtonSegment(
-                  value: IdentifyMode.plate,
-                  icon: Icon(Icons.pin_outlined),
-                  label: Text('Plaque')),
-              ButtonSegment(
-                  value: IdentifyMode.vin,
-                  icon: Icon(Icons.qr_code_2),
-                  label: Text('VIN')),
-            ],
-            selected: {_mode},
-            onSelectionChanged: (s) => setState(() {
-              _mode = s.first;
-              _controller.clear();
-              _message = null;
-            }),
-          ),
-          const SizedBox(height: 8),
+          if (plateAvailable) ...[
+            SegmentedButton<IdentifyMode>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(
+                    value: IdentifyMode.plate,
+                    icon: Icon(Icons.pin_outlined),
+                    label: Text('Plaque')),
+                ButtonSegment(
+                    value: IdentifyMode.vin,
+                    icon: Icon(Icons.qr_code_2),
+                    label: Text('VIN')),
+              ],
+              selected: {_mode},
+              onSelectionChanged: (s) => setState(() {
+                _mode = s.first;
+                _controller.clear();
+                _message = null;
+              }),
+            ),
+            const SizedBox(height: 8),
+          ],
           Row(children: [
             Expanded(
               child: TextField(
@@ -260,15 +267,6 @@ class _IdentifyVehicleCardState extends State<IdentifyVehicleCard> {
                 key: const Key('identify-message'),
                 style: TextStyle(
                     color: _isError ? EmvColors.severity(3) : Colors.white70),
-              ),
-            ),
-          if (plate && !_lookup.isConfigured && _message == null)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Text(
-                'Recherche par plaque bientôt disponible. En attendant, '
-                'le VIN (case E de la carte grise) fonctionne hors ligne.',
-                style: TextStyle(color: Colors.white60, fontSize: 12),
               ),
             ),
         ],

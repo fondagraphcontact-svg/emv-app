@@ -29,5 +29,5 @@ Future<String?> loadDataVersion([AssetBundle? bundle]) async {
 }
 
 // URL du Worker plaque (backend/plate-worker), ex. https://emv-plate.<compte>.workers.dev.
-// Vide : la recherche par plaque affiche « service non configuré ».
+// Vide : l'identification par plaque n'est pas proposée, seul le VIN l'est.
 const plateBackendUrl = '';
