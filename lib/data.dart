@@ -501,6 +501,24 @@ class AppData {
     return true;
   }
 
+  /// Codes OBD courants en atelier, à montrer d'abord. Choix éditorial, sans
+  /// classement chiffré ; ceux cités dans la fiche du véhicule passent devant.
+  static const commonDtcCodes = [
+    'P0300', 'P0301', 'P0420', 'P0171', 'P0299', 'P0401', 'P2002', 'P0335', 'P0340', 'P0128', 'P0087', 'P0101',
+    'P0380', 'P0016', 'P0130', 'P0455', 'P0562', 'P0500', 'P0113', 'P0700', 'U0100', 'P0A80', 'P0AA6',
+  ];
+
+  List<Dtc> commonDtcs(Vehicle? vehicle, {int max = 10}) {
+    final cited = vehicle == null ? const <String>{} : {for (final i in issuesFor(vehicle)) ...i.dtc};
+    final out = <Dtc>[];
+    for (final code in [...cited, ...commonDtcCodes]) {
+      final d = dtc(code);
+      if (d != null && dtcAppliesTo(d, vehicle) && !out.contains(d)) out.add(d);
+      if (out.length == max) break;
+    }
+    return out;
+  }
+
   List<Dtc> searchDtc(String query, {Vehicle? vehicle, int limit = 200}) {
     final q = query.trim().toUpperCase();
     final candidates = vehicle == null

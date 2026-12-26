@@ -5,7 +5,10 @@ import 'package:emv/lights/light_assets.dart';
 import 'package:emv/main.dart';
 import 'package:emv/screens/assistant.dart';
 import 'package:emv/screens/faults.dart';
+import 'package:emv/screens/views.dart';
 import 'package:emv/state.dart';
+import 'package:emv/widgets/part_sheet.dart';
+import 'package:emv/widgets/reference_block.dart';
 import 'package:emv/widgets/feedback_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -200,5 +203,74 @@ void main() {
     await tester.tap(find.text('Freinage'));
     await tester.pumpAndSettle();
     expect(find.text(brakes.name), findsOneWidget);
+  });
+
+  testWidgets('référence d\'une pièce et VIN, conservés par véhicule', (tester) async {
+    final state = await makeState();
+    final v = data.searchVehicles('clio').first;
+    await state.setVehicle(v);
+    final slug = data.dtcs.expand((d) => d.parts).firstWhere((p) => data.part(p) != null);
+    await tester.pumpWidget(EmvApp(state: state));
+    await tester.pumpAndSettle();
+    tester.state<NavigatorState>(find.byType(Navigator).first)
+        .push(MaterialPageRoute<void>(builder: (_) => Scaffold(body: PartSheet(slug: slug))));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('reference-edit')));
+    await tester.tap(find.byKey(const Key('reference-edit')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('reference-input')), ' 82 00 768 913 ');
+    await tester.tap(find.byKey(const Key('reference-save')));
+    await tester.pumpAndSettle();
+    expect(find.text('82 00 768 913'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('vin-edit')));
+    await tester.tap(find.byKey(const Key('vin-edit')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('reference-input')), 'VF1');
+    await tester.tap(find.byKey(const Key('reference-save')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reference-input')), findsOneWidget, reason: 'VIN incomplet refusé');
+    await tester.enterText(find.byKey(const Key('reference-input')), 'vf1br1b0h12345678');
+    await tester.tap(find.byKey(const Key('reference-save')));
+    await tester.pumpAndSettle();
+    expect(state.vinOf(v), 'VF1BR1B0H12345678');
+    final again = AppState(data, state.prefs);
+    expect(again.partReference(slug), '82 00 768 913');
+    expect(partRequestText('Bougie', v, vin: again.vinOf(v)), contains('VIN : VF1BR1B0H12345678'));
+    expect(partSearchUri('Bougie', v).toString(), isNot(contains('VF1BR')));
+    await state.removeSaved(v);
+    expect(state.vinOf(v), isNull);
+  });
+
+  testWidgets('vue agrandie, tout voir et plein écran', (tester) async {
+    final state = await makeState();
+    await state.setVehicle(data.searchVehicles('clio').first);
+    state.openView(state.availableViews.first.id);
+    state.selectTab(AppTab.views);
+    await tester.pumpWidget(EmvApp(state: state));
+    await tester.pumpAndSettle();
+    final viewer = find.byType(InteractiveViewer).first;
+    double zoom() => tester.widget<InteractiveViewer>(viewer).transformationController!.value.entry(0, 0);
+    final large = zoom();
+    await tester.tap(find.byKey(const Key('view-zoom-toggle')));
+    await tester.pumpAndSettle();
+    expect(zoom(), 1);
+    expect(large, greaterThanOrEqualTo(1));
+    await tester.tap(find.byKey(const Key('view-fullscreen')));
+    await tester.pumpAndSettle();
+    expect(find.byType(FullScreenView), findsOneWidget);
+    await tester.tap(find.byKey(const Key('view-fullscreen-close')));
+    await tester.pumpAndSettle();
+    expect(find.byType(FullScreenView), findsNothing);
+  });
+
+  test('codes courants : adaptés au véhicule, sans P0000', () {
+    final diesel = data.searchVehicles('dci', limit: 50).firstWhere((v) => v.isDiesel);
+    final codes = data.commonDtcs(diesel).map((d) => d.code).toList();
+    expect(codes, isNotEmpty);
+    expect(codes, isNot(contains('P0000')));
+    expect(codes.toSet().length, codes.length);
+    for (final d in data.commonDtcs(diesel)) {
+      expect(dtcAppliesTo(d, diesel), isTrue);
+    }
   });
 }

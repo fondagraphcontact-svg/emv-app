@@ -259,7 +259,20 @@ class _ViewDetailState extends State<ViewDetail> {
           icon: const Icon(Icons.arrow_back),
           onPressed: state.closeView,
         ),
-        title: Text(view.name, overflow: TextOverflow.ellipsis),
+        title: Text(view.name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 17, height: 1.2, fontWeight: FontWeight.w700)),
+        actions: [
+          IconButton(
+            key: const Key('view-fullscreen'),
+            tooltip: 'Plein écran',
+            icon: const Icon(Icons.fullscreen),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                fullscreenDialog: true,
+                builder: (_) => FullScreenView(view: view, highlighted: widget.highlighted))),
+          ),
+        ],
       ),
       body: Column(children: [
         Expanded(
@@ -311,6 +324,59 @@ class _ViewDetailState extends State<ViewDetail> {
           ]),
         ),
       ]),
+    );
+  }
+}
+
+/// Dessin couché sur toute la hauteur du téléphone : lisible même quand la
+/// rotation de l'écran est verrouillée.
+class FullScreenView extends StatefulWidget {
+  final ExplodedView view;
+  final Set<String> highlighted;
+
+  const FullScreenView({super.key, required this.view, this.highlighted = const {}});
+
+  @override
+  State<FullScreenView> createState() => _FullScreenViewState();
+}
+
+class _FullScreenViewState extends State<FullScreenView> {
+  String? _selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final portrait = MediaQuery.orientationOf(context) == Orientation.portrait;
+    return Scaffold(
+      backgroundColor: EmvColors.background,
+      body: SafeArea(
+        child: Stack(children: [
+          Positioned.fill(
+            child: RotatedBox(
+              quarterTurns: portrait ? 1 : 0,
+              child: ExplodedViewWidget(
+                view: widget.view,
+                enlarged: false,
+                selected: _selected,
+                highlighted: widget.highlighted,
+                onPartTap: (slug) {
+                  setState(() => _selected = slug);
+                  if (slug != null) showPartSheet(context, slug);
+                },
+              ),
+            ),
+          ),
+          Positioned(
+            top: 4,
+            left: 4,
+            child: IconButton.filled(
+              key: const Key('view-fullscreen-close'),
+              tooltip: 'Fermer',
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ),
+        ]),
+      ),
     );
   }
 }

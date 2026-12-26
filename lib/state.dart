@@ -18,6 +18,8 @@ class AppState extends ChangeNotifier {
   static const _kOdometer = 'vehicle.odometer';
   static const _kRecentDtc = 'dtc.recent';
   static const _kFeedback = 'feedback.votes';
+  static const _kVins = 'vehicle.vins';
+  static const _kReferences = 'parts.references';
   static const recentDtcLimit = 20;
 
   final AppData data;
@@ -31,6 +33,12 @@ class AppState extends ChangeNotifier {
   Map<String, int> _odometer = {};
   List<RecentDtc> _recentDtc = [];
   Map<String, int> _feedback = {};
+
+  Map<String, String> _vins = {};
+  Map<String, String> _references = {};
+
+  /// Dernier VIN décodé, proposé quand l'utilisateur enregistre celui du véhicule.
+  String? lastVin;
 
   AppTab _tab = AppTab.vehicle;
   String? _openViewId;
@@ -54,6 +62,40 @@ class AppState extends ChangeNotifier {
         ?RecentDtc.tryParse(s)
     ];
     _feedback = _intMap(prefs.getString(_kFeedback));
+    _vins = _stringMap(prefs.getString(_kVins));
+    _references = _stringMap(prefs.getString(_kReferences));
+  }
+
+  static Map<String, String> _stringMap(String? raw) {
+    if (raw == null) return {};
+    try {
+      return {
+        for (final e in (jsonDecode(raw) as Map<String, dynamic>).entries)
+          if (e.value is String) e.key: e.value as String
+      };
+    } catch (_) {
+      return {};
+    }
+  }
+
+  String? vinOf(Vehicle v) => _vins[v.id];
+
+  /// Une valeur vide efface le VIN.
+  Future<void> setVin(Vehicle v, String vin) => _setText(_vins, _kVins, v.id, vin);
+
+  String _referenceKey(String slug) => '${_current?.id ?? ''}|$slug';
+
+  /// Référence relevée par l'utilisateur pour cette pièce, sur le véhicule en cours.
+  String? partReference(String slug) => _references[_referenceKey(slug)];
+
+  Future<void> setPartReference(String slug, String value) =>
+      _setText(_references, _kReferences, _referenceKey(slug), value);
+
+  Future<void> _setText(Map<String, String> map, String prefKey, String key, String value) async {
+    final v = value.trim();
+    v.isEmpty ? map.remove(key) : map[key] = v;
+    await prefs.setString(prefKey, jsonEncode(map));
+    notifyListeners();
   }
 
   static Vehicle? _decode(String? raw) {
@@ -115,6 +157,9 @@ class AppState extends ChangeNotifier {
   Future<void> removeSaved(Vehicle v) async {
     _saved = _saved.where((s) => s.id != v.id).toList();
     await _persistSaved();
+    _references.removeWhere((k, _) => k.startsWith('${v.id}|'));
+    await prefs.setString(_kReferences, jsonEncode(_references));
+    await _setText(_vins, _kVins, v.id, '');
     if (_current?.id == v.id) {
       await setVehicle(null);
     } else {

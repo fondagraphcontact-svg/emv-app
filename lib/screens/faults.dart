@@ -38,7 +38,13 @@ class _FaultsScreenState extends State<FaultsScreen> {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
-    final results = state.data.searchDtc(_query, vehicle: state.current);
+    final searching = _query.trim().isNotEmpty;
+    // Sans recherche : tous les codes utiles, « P0000 aucun défaut » n'en est pas un.
+    final results = [
+      for (final d in state.data.searchDtc(_query, vehicle: state.current, limit: searching ? 200 : 5000))
+        if (searching || d.code != 'P0000') d,
+    ];
+    final common = searching ? const <Dtc>[] : state.data.commonDtcs(state.current);
     return DefaultTabController(
       length: 2,
       child: Scaffold(
@@ -50,7 +56,7 @@ class _FaultsScreenState extends State<FaultsScreen> {
           ]),
         ),
         body: TabBarView(children: [
-          _codes(results),
+          _codes(results, common),
           GuideListScreen(
             vehicle: state.current,
             onOpen: (g) => openGuide(context, g),
@@ -62,7 +68,7 @@ class _FaultsScreenState extends State<FaultsScreen> {
 
   /// Le champ reste fixe et les cartes s'effacent pendant la recherche : sur
   /// un petit écran, clavier ouvert, il reste ainsi de la place aux résultats.
-  Widget _codes(List<Dtc> results) {
+  Widget _codes(List<Dtc> results, List<Dtc> common) {
     final searching = _query.trim().isNotEmpty;
     return Column(children: [
       Padding(
@@ -91,6 +97,11 @@ class _FaultsScreenState extends State<FaultsScreen> {
                 CodeLogTile(),
                 SizedBox(height: 8),
               ]),
+            if (common.isNotEmpty) ...[
+              const SliverToBoxAdapter(child: _ListHeader('Codes courants')),
+              SliverList.builder(itemCount: common.length, itemBuilder: (context, i) => _tile(context, common[i])),
+              const SliverToBoxAdapter(child: _ListHeader('Tous les codes')),
+            ],
             if (results.isEmpty)
               const SliverToBoxAdapter(
                 child: EmptyState(
@@ -103,23 +114,33 @@ class _FaultsScreenState extends State<FaultsScreen> {
             else
               SliverList.builder(
                 itemCount: results.length,
-                itemBuilder: (context, i) {
-                  final d = results[i];
-                  return ListTile(
-                    leading: DtcCodeBadge(dtc: d),
-                    title: Text(d.title.isEmpty ? d.code : d.title),
-                    subtitle:
-                        d.system.isEmpty ? null : Text(systemLabel(d.system)),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(DtcScreen.route(d)),
-                  );
-                },
+                itemBuilder: (context, i) => _tile(context, results[i]),
               ),
           ],
         ),
       ),
     ]);
   }
+
+  Widget _tile(BuildContext context, Dtc d) => ListTile(
+        leading: DtcCodeBadge(dtc: d),
+        title: Text(d.title.isEmpty ? d.code : d.title),
+        subtitle: d.system.isEmpty ? null : Text(systemLabel(d.system)),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context).push(DtcScreen.route(d)),
+      );
+}
+
+class _ListHeader extends StatelessWidget {
+  final String text;
+
+  const _ListHeader(this.text);
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+        child: Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+      );
 }
 
 void openGuide(BuildContext context, Guide guide) {

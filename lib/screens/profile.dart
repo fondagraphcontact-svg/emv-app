@@ -41,7 +41,7 @@ const privacyText =
     'préférences et rappels. Véhicules, interventions, codes et dépenses se '
     'suppriment depuis leur écran ; '
     'désinstaller l\'application efface tout.\n\n'
-    'VIN : décodé sur l\'appareil à partir d\'une table publique, jamais envoyé. '
+    'VIN : décodé et, si vous l\'enregistrez, conservé sur l\'appareil uniquement. '
     'L\'application ne demande pas la plaque d\'immatriculation.\n\n'
     'Rapport PDF et e-mails : générés sur l\'appareil et transmis par vos '
     'propres applications de partage.\n\n'

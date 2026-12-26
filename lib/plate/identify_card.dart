@@ -123,6 +123,7 @@ class _IdentifyVehicleCardState extends State<IdentifyVehicleCard> {
     final decoder = widget.vinDecoder ?? await VinDecoder.load();
     final info = decoder.decode(input)!;
     _controller.text = info.vin;
+    if (mounted) context.read<AppState>().lastVin = info.vin;
     final wmi = info.wmi;
     if (wmi == null) {
       return _show(

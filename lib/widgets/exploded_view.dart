@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:path_drawing/path_drawing.dart';
@@ -61,12 +63,16 @@ class ExplodedViewWidget extends StatefulWidget {
   final Set<String> highlighted;
   final ValueChanged<String?> onPartTap;
 
+  /// Ouvre le dessin agrandi pour remplir la hauteur, au lieu de tout montrer en petit.
+  final bool enlarged;
+
   const ExplodedViewWidget({
     super.key,
     required this.view,
     required this.onPartTap,
     this.selected,
     this.highlighted = const {},
+    this.enlarged = true,
   });
 
   @override
@@ -77,6 +83,9 @@ class _ExplodedViewWidgetState extends State<ExplodedViewWidget> {
   final _controller = TransformationController();
   late List<ParsedPart> _parts;
   late List<(Path, Color?)> _guides;
+  Size? _viewport;
+  bool _shown = false;
+  late bool _large = widget.enlarged;
 
   @override
   void initState() {
@@ -89,13 +98,50 @@ class _ExplodedViewWidgetState extends State<ExplodedViewWidget> {
     super.didUpdateWidget(old);
     if (old.view != widget.view) {
       _parse();
-      _controller.value = Matrix4.identity();
+      _viewport = null;
+    } else if (old.selected != widget.selected && widget.selected != null && _large) {
+      final size = _viewport;
+      if (size != null) _later(() => _controller.value = _fit(size));
     }
   }
 
   void _parse() {
     _parts = parseViewParts(widget.view);
     _guides = parseGuides(widget.view);
+  }
+
+  /// Hors construction : le contrôleur prévient un visualiseur déjà affiché.
+  void _later(VoidCallback action) => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) action();
+      });
+
+  /// Cadrage : tout le dessin, ou agrandi et centré sur la pièce demandée,
+  /// sans jamais laisser de vide là où le dessin peut remplir.
+  Matrix4 _fit(Size box) {
+    if (!_large || box.isEmpty) return Matrix4.identity();
+    final view = widget.view;
+    final scale = math.min(box.width / view.width, box.height / view.height);
+    final w = view.width * scale, h = view.height * scale;
+    final zoom = math.max(box.width / w, box.height / h).clamp(1.0, 2.4);
+    if (zoom <= 1.01) return Matrix4.identity();
+    final focus = [
+      for (final p in _parts)
+        if (p.part.slug == widget.selected || (widget.selected == null && widget.highlighted.contains(p.part.slug))) p.bounds,
+    ];
+    final center = focus.isEmpty
+        ? Offset(view.width / 2, view.height / 2)
+        : focus.reduce((a, b) => a.expandToInclude(b)).center;
+    double shift(double full, double drawn, double at) {
+      final origin = (full - drawn) / 2;
+      if (drawn * zoom <= full) return full / 2 * (1 - zoom);
+      return (full / 2 - zoom * (origin + at * scale)).clamp(full - zoom * (origin + drawn), -zoom * origin);
+    }
+
+    return Matrix4.identity()
+      ..setEntry(0, 0, zoom)
+      ..setEntry(1, 1, zoom)
+      ..setEntry(0, 3, shift(box.width, w, center.dx))
+      ..setEntry(1, 3, shift(box.height, h, center.dy));
   }
 
   @override
@@ -113,7 +159,15 @@ class _ExplodedViewWidgetState extends State<ExplodedViewWidget> {
         c.maxHeight / view.height,
       ].reduce((a, b) => a < b ? a : b);
       final size = Size(view.width * scale, view.height * scale);
-      return InteractiveViewer(
+      final box = Size(c.maxWidth, c.maxHeight);
+      if (_viewport != box) {
+        final first = _viewport == null;
+        _viewport = box;
+        first && !_shown ? _controller.value = _fit(box) : _later(() => _controller.value = _fit(box));
+        _shown = true;
+      }
+      return Stack(children: [
+        Positioned.fill(child: InteractiveViewer(
         transformationController: _controller,
         minScale: 0.5,
         maxScale: 6,
@@ -135,7 +189,22 @@ class _ExplodedViewWidgetState extends State<ExplodedViewWidget> {
             ),
           ),
         ),
-      );
+        )),
+        if (widget.enlarged)
+          Positioned(
+            right: 10,
+            bottom: 10,
+            child: FilledButton.tonalIcon(
+              key: const Key('view-zoom-toggle'),
+              icon: Icon(_large ? Icons.zoom_out_map : Icons.zoom_in),
+              label: Text(_large ? 'Tout voir' : 'Agrandir'),
+              onPressed: () => setState(() {
+                _large = !_large;
+                _controller.value = _fit(box);
+              }),
+            ),
+          ),
+      ]);
     });
   }
 }

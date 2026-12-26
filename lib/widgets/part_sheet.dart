@@ -6,6 +6,7 @@ import '../screens/faults.dart';
 import '../state.dart';
 import '../theme.dart';
 import 'feedback_bar.dart';
+import 'reference_block.dart';
 
 Future<void> showPartSheet(BuildContext context, String slug) =>
     showModalBottomSheet<void>(
@@ -70,6 +71,7 @@ class PartSheet extends StatelessWidget {
                 icon: Icons.warning_amber_rounded,
                 title: 'Usure et symptômes',
                 text: loc.part.wear),
+          ReferenceBlock(slug: slug, name: loc?.part.name ?? slug),
           InsightsSection.part(slug),
           const SizedBox(height: 16),
           Text('Pannes liées', style: theme.textTheme.titleMedium),

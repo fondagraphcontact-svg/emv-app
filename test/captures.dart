@@ -15,7 +15,9 @@ import 'package:emv/maintenance/maintenance_screen.dart';
 import 'package:emv/precheck/precheck_assets.dart';
 import 'package:emv/precheck/precheck_screen.dart';
 import 'package:emv/screens/faults.dart';
+import 'package:emv/screens/views.dart';
 import 'package:emv/state.dart';
+import 'package:emv/widgets/part_sheet.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -123,6 +125,11 @@ void main() {
   scene('4b-vue', (t, s) async {
     s.selectTab(AppTab.views);
     s.openView(s.availableViews.first.id);
+  });
+  scene('4c-plein', (t, s) async => ouvrir(t, FullScreenView(view: s.availableViews.first)));
+  scene('4d-reference', (t, s) async {
+    await s.setPartReference('oil-filter', 'EXEMPLE 123');
+    await ouvrir(t, const Scaffold(body: PartSheet(slug: 'oil-filter')));
   });
   scene('5-diagnostic', (t, s) async => s.selectTab(AppTab.faults));
   scene('6-carnet', (t, s) => ouvrir(t, MaintenanceScreen(vehicle: s.current!)));
