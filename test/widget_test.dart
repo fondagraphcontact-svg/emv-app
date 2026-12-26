@@ -209,6 +209,9 @@ void main() {
     final state = await makeState();
     final v = data.searchVehicles('clio').first;
     await state.setVehicle(v);
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final slug = data.dtcs.expand((d) => d.parts).firstWhere((p) => data.part(p) != null);
     await tester.pumpWidget(EmvApp(state: state));
     await tester.pumpAndSettle();
@@ -216,6 +219,7 @@ void main() {
         .push(MaterialPageRoute<void>(builder: (_) => Scaffold(body: PartSheet(slug: slug))));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('reference-edit')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('reference-edit')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('reference-input')), ' 82 00 768 913 ');
@@ -223,6 +227,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('82 00 768 913'), findsOneWidget);
     await tester.ensureVisible(find.byKey(const Key('vin-edit')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('vin-edit')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('reference-input')), 'VF1');

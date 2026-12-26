@@ -292,7 +292,7 @@ class _ViewDetailState extends State<ViewDetail> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Text(
               selectedPart?.label ??
-                  'Touchez une pièce · pincez pour zoomer',
+                  'Touchez une pièce · glissez ou pincez',
               style: TextStyle(
                 color: selectedPart == null ? Colors.white60 : EmvColors.accent,
                 fontWeight: FontWeight.w600,
