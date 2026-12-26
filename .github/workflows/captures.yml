@@ -21,6 +21,8 @@ jobs:
           flutter analyze --no-fatal-infos > sortie/analyse.txt 2>&1; echo "analyse $?" >> sortie/resultat.txt
           flutter test > sortie/tests.txt 2>&1; echo "tests $?" >> sortie/resultat.txt
           tail -c 60000 sortie/tests.txt > sortie/t && mv sortie/t sortie/tests.txt
+          # L'outil de test remplace la police système par des blocs : police nommée, dans cette copie seulement.
+          grep -rl 'TextStyle(' lib | xargs sed -i -E "s/([^A-Za-z.])TextStyle\(/\1TextStyle(fontFamily: 'Roboto', /g"
           flutter test test/captures.dart > sortie/captures.txt 2>&1; echo "captures $?" >> sortie/resultat.txt
           cat sortie/resultat.txt
       - name: Déposer sur la branche captures
