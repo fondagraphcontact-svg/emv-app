@@ -48,7 +48,9 @@ workflows:
           xcode-project use-profiles
       - name: Numéro de build
         script: |
-          LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          case "$LATEST" in (*[!0-9]*|"") LATEST=50 ;; esac
+          echo "Dernier build : $LATEST"
           NEXT=$((LATEST + 1))
           flutter build ipa --release --export-options-plist=/Users/builder/export_options.plist --build-number=$NEXT
     artifacts:
