@@ -12,6 +12,7 @@ import 'package:emv/lights/lights_screen.dart';
 import 'package:emv/main.dart';
 import 'package:emv/maintenance/maintenance_entry.dart';
 import 'package:emv/maintenance/maintenance_screen.dart';
+import 'package:emv/precheck/precheck_assets.dart';
 import 'package:emv/precheck/precheck_screen.dart';
 import 'package:emv/screens/faults.dart';
 import 'package:emv/state.dart';
@@ -29,7 +30,7 @@ Future<void> chargerPolices() async {
   Future<ByteData> f(String n) async =>
       ByteData.sublistView(await File('$dir/$n').readAsBytes());
   for (final famille in [
-    'Roboto', '.SF UI Text', '.SF UI Display', 'CupertinoSystemText', 'CupertinoSystemDisplay',
+    'Roboto', '.SF UI Text', '.SF UI Display', 'CupertinoSystemText', 'CupertinoSystemDisplay', 'FlutterTest', 'Ahem',
   ]) {
     final l = FontLoader(famille);
     for (final n in ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf', 'Roboto-Black.ttf']) {
@@ -58,6 +59,7 @@ void main() {
     data = await AppData.load(rootBundle);
     await sharedChatbotEngine();
     await loadLights();
+    await loadPrecheck();
   });
 
   void scene(String nom, Future<void> Function(WidgetTester, AppState) agir) {
@@ -69,10 +71,10 @@ void main() {
       addTearDown(tester.view.reset);
       SharedPreferences.setMockInitialValues({'disclaimer.accepted': true});
       final s = AppState(data, await SharedPreferences.getInstance());
-      final v = data
-          .searchVehicles('clio', limit: 200)
-          .firstWhere((v) => '${v.title} ${v.engine}'.contains('dCi'),
-              orElse: () => data.searchVehicles('clio', limit: 1).first);
+      final clios = data.searchVehicles('clio', limit: 400).toList();
+      final v = clios.firstWhere(
+          (v) => v.title.endsWith('Clio IV') && v.subtitle.contains('Essence'),
+          orElse: () => clios.first);
       await s.setVehicle(v);
       await s.setOdometer(v.id, 86400);
       final now = DateTime.now();
@@ -125,6 +127,6 @@ void main() {
   scene('5-diagnostic', (t, s) async => s.selectTab(AppTab.faults));
   scene('6-carnet', (t, s) => ouvrir(t, MaintenanceScreen(vehicle: s.current!)));
   scene('7-depenses', (t, s) => ouvrir(t, ExpensesScreen(vehicle: s.current!)));
-  scene('8-controle', (t, s) => ouvrir(t, PrecheckScreen(vehicle: s.current!)));
+  scene('8-controle', (t, s) => ouvrir(t, PrecheckScreen(vehicle: s.saved.first)));
   scene('9-assistant', (t, s) async => s.selectTab(AppTab.assistant));
 }
