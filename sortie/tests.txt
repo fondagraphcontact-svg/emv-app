@@ -1,0 +1,218 @@
+
+::group::✅ Passing tests
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: modèle JSON aller-retour, catégorie inconnue → Autre
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: modèle montants : saisie et formatage français
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: modèle catégorie devinée depuis le carnet
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: modèle périodes : 12 mois, année, tout
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: modèle totaux par catégorie et coût au km prudent
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: CSV : BOM, point-virgule, virgule décimale, échappement
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: store : persistance, tri, édition, lien carnet, suppression
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: entrées corrompues ignorées
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: rapport PDF avec section Dépenses (plus de 20 lignes)
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: écran : ajout validé, total, période, édition, suppression
+✅ /home/runner/work/emv-app/emv-app/test/expenses_test.dart: carnet : une intervention chiffrée propose la dépense liée
+✅ /home/runner/work/emv-app/emv-app/test/plate_widget_test.dart: écran Véhicule : sans backend, seul le VIN est proposé
+✅ /home/runner/work/emv-app/emv-app/test/plate_widget_test.dart: plaque invalide : message, pas d'appel réseau
+✅ /home/runner/work/emv-app/emv-app/test/plate_widget_test.dart: erreur du service affichée en français
+✅ /home/runner/work/emv-app/emv-app/test/plate_widget_test.dart: plaque → une motorisation : sélection directe
+✅ /home/runner/work/emv-app/emv-app/test/plate_widget_test.dart: plaque → plusieurs motorisations : liste à choisir
+✅ /home/runner/work/emv-app/emv-app/test/plate_widget_test.dart: VIN : décodage hors ligne et recherche préremplie
+✅ /home/runner/work/emv-app/emv-app/test/feedback_bar_test.dart: vote local utile / pas utile basculable et persistant
+✅ /home/runner/work/emv-app/emv-app/test/feedback_bar_test.dart: Signaler une erreur ouvre un mailto pré-rempli
+✅ /home/runner/work/emv-app/emv-app/test/feedback_bar_test.dart: sans client mail : message avec l'adresse
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: badge d'urgence libellés et couleurs par sévérité
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: badge d'urgence formulation prudente, jamais « sans danger »
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: badge d'urgence toutes les sévérités de dtc.json sont entre 1 et 3
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: badge d'urgence huile, surchauffe : arrêt conseillé
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle sans véhicule : aucun résultat
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle Meriva B 1.7 CDTI A17DT + P0401 : EGR de la fiche modèle puis du moteur
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle Meriva B 1.7 CDTI de vehicles.json (sans code) : même piste EGR
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle Meriva B A17DT + P2002 : rien qui ne parle pas du FAP
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle Laguna III 2.0 dCi M9R + P0299 / P0234 : turbo de la fiche M9R
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle Laguna III M9R + P0401 : point faible EGR du modèle en tête
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle Laguna III FAP + P2002 : colmatage FAP ; version sans FAP : rien
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle injecteur AdBlue ≠ injecteur gazole
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle fiche pièce : turbo du M9R, EGR du Meriva
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle au plus 3 éléments, triés par pertinence
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle couverture sur échantillon (1 motorisation sur 25)
+::endgroup::
+::group::⏭️ Skipped tests
+⏭️ /home/runner/work/emv-app/emv-app/test/insights_test.dart: croisement code × moteur × modèle couverture complète (EMV_COVERAGE=1) (skipped)
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur engine_specs chargé avec A17DT, A17DTR, A17DTS et M9R
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur chaque code de engine_views existe dans engine_specs
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur chaque vue de engine_views existe et est marquée specific
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur les pièces des vues spécifiques existent dans tree.json
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur les vues spécifiques ne sont pas listées sans véhicule
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur Meriva B 1.7 CDTI (110 et 130) a des vues spécifiques
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur Laguna III 2.0 dCi 150 a les vues M9R
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur codes multiples séparés par / et alias
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur un code inconnu ne retombe pas sur les règles de nom
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: vues spécifiques moteur containsToken respecte les limites de mots
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: fiches modèle chaque clé de model_specs existe dans vehicles.json
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: fiches modèle Meriva B et Laguna III ont une fiche
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: fiches modèle les points faibles sont filtrés sur le moteur
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: fiches modèle les vues de la fiche existent
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: hybrides diesel et kind des pièces Mercedes C 300 h = hybride diesel OM651
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: hybrides diesel et kind des pièces les pièces car ne sortent pas pour une moto
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: libellés de la fiche moteur chaque valeur de engine_specs.json a un libellé français
+✅ /home/runner/work/emv-app/emv-app/test/engine_specs_test.dart: libellés de la fiche moteur V, boxer, ligne, injecteurs-pompes, VGT, biturbo
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: écran fiche code : badge en tête et invitation sans véhicule
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: écran fiche code : section « Fréquemment observé » avec véhicule
+✅ /home/runner/work/emv-app/emv-app/test/insights_test.dart: écran assistant : badge d'urgence quand un code est cité
+✅ /home/runner/work/emv-app/emv-app/test/meta_test.dart: meta.json : data_version et changelog lisibles par l'écran À propos
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: chargement tous les JSON se chargent
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: chargement views/index.json ne référence que des vues existantes
+✅ /home/runner/work/emv-app/emv-app/test/vin_decoder_test.dart: wmi.json : ~250+ constructeurs, champs remplis
+✅ /home/runner/work/emv-app/emv-app/test/vin_decoder_test.dart: validation : 17 caractères, ni I ni O ni Q
+✅ /home/runner/work/emv-app/emv-app/test/vin_decoder_test.dart: VF1 : Renault France, pas d'année en position 10
+✅ /home/runner/work/emv-app/emv-app/test/vin_decoder_test.dart: WVW : Volkswagen, année modèle position 10
+✅ /home/runner/work/emv-app/emv-app/test/vin_decoder_test.dart: JYA : Yamaha moto, Japon
+✅ /home/runner/work/emv-app/emv-app/test/vin_decoder_test.dart: WMI inconnu : VIN valide sans constructeur
+✅ /home/runner/work/emv-app/emv-app/test/vin_decoder_test.dart: cycle de 30 ans des codes année
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: chargement chaque vue a un id égal à son nom de fichier et des tracés valides
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: arborescence slugs uniques et en kebab-case
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: arborescence 150+ pièces avec rôle et usure, voiture et moto
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: cohérence entre fichiers toutes les pièces des vues existent dans tree.json
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: cohérence entre fichiers codes DTC uniques et bien formés
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: cohérence entre fichiers toutes les pièces des DTC existent dans tree.json
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: cohérence entre fichiers familles des véhicules et vues des familles (tolérant)
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: recherche normalisation des accents
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: recherche véhicule par marque, modèle, sans accent et par année
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: recherche DTC par code exact, préfixe et mot
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: recherche pannes liées à une pièce et vue contenant une pièce
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: hit test des tracés
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: couleurs optionnelles des pièces et guides
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: FAP et allumage selon le véhicule dpf lu depuis vehicles.json et conservé à la sérialisation
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: FAP et allumage selon le véhicule pièces et codes FAP masqués sans FAP, allumage masqué en diesel
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: FAP et allumage selon le véhicule codes FAP reconnus par plage
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: sous-section Câblage / Fusibles / Relais
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: catégories de vues chaque vue générique a une catégorie connue
+✅ /home/runner/work/emv-app/emv-app/test/data_test.dart: catégories de vues exemples et ordre des sections
+✅ /home/runner/work/emv-app/emv-app/test/match_test.dart: Meriva B 1.7 CDTI 2011 (réponse type SIV en majuscules)
+✅ /home/runner/work/emv-app/emv-app/test/match_test.dart: Meriva 1.7 CDTI sans puissance : choix des motorisations
+✅ /home/runner/work/emv-app/emv-app/test/match_test.dart: Laguna 2.0 dCi 150 de 2009 : Laguna III, avec ou sans FAP
+✅ /home/runner/work/emv-app/emv-app/test/match_test.dart: Laguna 2.0 dCi 150 sans FAP : une seule motorisation
+✅ /home/runner/work/emv-app/emv-app/test/match_test.dart: Laguna de 2005 : Laguna II
+✅ /home/runner/work/emv-app/emv-app/test/match_test.dart: marque absente ou modèle inconnu
+✅ /home/runner/work/emv-app/emv-app/test/match_test.dart: alias de marque et carburants SIV
+✅ /home/runner/work/emv-app/emv-app/test/match_test.dart: VIN Yamaha : marque moto
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: guides.json au moins 30 guides, ids uniques, 5 à 15 étapes
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: guides.json références oui/non/je-ne-sais-pas résolues, aucune étape orpheline
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: guides.json pièces, codes et vues existent dans les données
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: guides.json chaque intention de la KB avec « guide » pointe vers un guide
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: filtre véhicule diesel sans FAP : pas de guide régénération ni moto ni essence
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: filtre véhicule moto : guides moto proposés, guides voiture écartés
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: chatbot fumée noire -> action Ouvrir le guide
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: chatbot perte de puissance : guide selon le carburant
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: GuideRunnerScreen sécurité, questions, fil d'Ariane, résultat, recommencer
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: normalisation accents, majuscules, ponctuation
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: normalisation stemming et tolérance aux fautes
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: normalisation détection DTC
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions Meriva 1.7 CDTI + voyant moteur + fumée noire
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions P0401 -> action openDtc
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions code inconnu : description générique, pas de fiche
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions diesel sans FAP : jamais de FAP proposé
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions diesel avec FAP : le FAP est proposé
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions diesel : pas de bougies d allumage, essence : pas de préchauffage
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions essence : le voyant préchauffage est signalé hors sujet
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions Laguna 3 dCi 150 sans FAP -> sélection véhicule
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions modèle sans motorisation -> liste de motorisations
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions symptômes clés reconnus
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions actions vers schémas électriques
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions moto : intentions moto et pas de pièces voiture
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions nom de pièce seul -> fiche pièce + vue
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: intentions rien compris -> 6 suggestions
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: négation portée de la négation limitée à la proposition
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: négation negated_patterns : la forme niée alimente l intention inverse
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: négation pattern déjà négatif : exige la négation dans le message
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: FAP selon engine.dpf état FAP déduit du moteur
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: FAP selon engine.dpf hybride diesel avec FAP : FAP proposé sans réserve, pas de bougie d allumage
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: FAP selon engine.dpf diesel FAP inconnu : contrôles FAP suffixés « (si équipé) », FAP non exclu
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: FAP selon engine.dpf hybride essence : pas de FAP
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: tree.json : pièces haute tension communes voiture et moto électrique
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: GuideRunnerScreen boutons du résultat appellent vue, pièce et code
+✅ /home/runner/work/emv-app/emv-app/test/guides_test.dart: onglet Diagnostic > Guides ouvre un guide
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: ChatbotScreen : envoi + bouton d action -> callback
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: cohérence chatbot_kb.json 80+ intentions, ids uniques
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: cohérence chatbot_kb.json pièces et sections existent dans tree.json
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: cohérence chatbot_kb.json codes DTC bien formés
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_engine_test.dart: cohérence chatbot_kb.json vehicles.json réel : Meriva B 1.7 CDTI 2011
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_expressions_test.dart: expressions courantes des clients en atelier
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_expressions_test.dart: odeur de brûlé : consigne de sécurité incendie
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: dashboard_lights.json ≈45 voyants auto et ≈12 moto, identifiants uniques
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: dashboard_lights.json valeurs normalisées et textes présents
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: dashboard_lights.json codes, pièces et guides liés existent
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: dashboard_lights.json chaque voyant a un pictogramme lisible
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: modèle parseLightSvg lit tracés, épaisseur et remplissage
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: modèle voyants filtrés selon le véhicule
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: modèle recherche sans accents sur nom et mots-clés
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_golden_test.dart: le golden couvre au moins 100 phrases et chaque intention attendue existe
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_golden_test.dart: chaque phrase du golden mène à l'intention attendue
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_golden_test.dart: négation : la partie niée ne déclenche pas l'intention
+✅ /home/runner/work/emv-app/emv-app/test/chatbot_golden_test.dart: FAP inconnu sur moteur diesel : contrôles FAP avec « (si équipé) »
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: écrans carte « Un voyant est allumé ? » ouvre la galerie
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: écrans filtre couleur, catégorie et recherche
+✅ /home/runner/work/emv-app/emv-app/test/plate_lookup_test.dart: backendUrl vide : service non configuré, sans appel
+✅ /home/runner/work/emv-app/emv-app/test/plate_lookup_test.dart: 200 : données véhicule
+✅ /home/runner/work/emv-app/emv-app/test/plate_lookup_test.dart: codes HTTP → erreurs lisibles
+✅ /home/runner/work/emv-app/emv-app/test/plate_lookup_test.dart: réseau coupé ou délai dépassé : service indisponible
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: écrans filtre « Mon véhicule » masque le FAP sur essence
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: écrans fiche voyant : urgence, code lié, guide, retour
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: chatbot voyant huile -> action openLight
+✅ /home/runner/work/emv-app/emv-app/test/lights_test.dart: chatbot contexte moto : voyants voiture écartés
+✅ /home/runner/work/emv-app/emv-app/test/dtc_extra_test.dart: codes hors plage P0000-P0999 fiches complètes avec pièces existantes
+✅ /home/runner/work/emv-app/emv-app/test/dtc_extra_test.dart: codes hors plage P0000-P0999 recherche par préfixe C, U, P0A et P2
+✅ /home/runner/work/emv-app/emv-app/test/dtc_extra_test.dart: codes hors plage P0000-P0999 liste triée P puis C puis B puis U
+✅ /home/runner/work/emv-app/emv-app/test/dtc_extra_test.dart: codes hors plage P0000-P0999 contacteur HT relié à P0AA1 et à la vue BEV
+✅ /home/runner/work/emv-app/emv-app/test/dtc_extra_test.dart: filtre à particules essence essence « variant » : GPF, pas FAP
+✅ /home/runner/work/emv-app/emv-app/test/dtc_extra_test.dart: filtre à particules essence diesel : FAP ; essence sans filtre : aucune ligne
+✅ /home/runner/work/emv-app/emv-app/test/dtc_extra_test.dart: filtre à particules essence les moteurs essence « variant » de engine_specs affichent GPF
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: avertissement au premier lancement
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: données au moins 60 points voiture et 25 moto, ids uniques
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: données fonctions et niveaux valides, textes renseignés
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: données liens pièce / guide / voyant existants
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: données filtre voiture / moto et carburant
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: store persistance par véhicule sous precheck.<id>, remise à zéro
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: store valeur corrompue ignorée
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: store synthèse et rapport : à voir par niveau, critiques d'abord
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: store PDF avec section pré-contrôle
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: 5 onglets et choix d'un véhicule
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: écrans widget synthèse : compteurs et message prudent
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: accueil : véhicule en tête et raccourcis
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: Diagnostic : la recherche laisse la place aux résultats
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: écrans carte Diagnostic → checklist, cocher puis remise à zéro
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: écrans moto : seules les fonctions moto, cases restaurées
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: fiche DTC : Voir les pièces ouvre la vue
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: écrans sans véhicule : message et pas de navigation
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: chatbot contrôle technique → action openPrecheck
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: chatbot intention existante conservée, action ajoutée
+✅ /home/runner/work/emv-app/emv-app/test/precheck_test.dart: chatbot sans rapport avec le CT : pas d'action
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: onglet Assistant relié au véhicule courant
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: Profil : carnet et rapport accessibles
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: Vues : vues génériques regroupées par catégorie repliable
+✅ /home/runner/work/emv-app/emv-app/test/codelog_test.dart: format du code accepte P/C/B/U + 4 caractères hexadécimaux
+✅ /home/runner/work/emv-app/emv-app/test/codelog_test.dart: format du code refuse les formats invalides
+✅ /home/runner/work/emv-app/emv-app/test/codelog_test.dart: entrée : JSON aller-retour et statut
+✅ /home/runner/work/emv-app/emv-app/test/codelog_test.dart: journal : persistance, tri par date, résolu, suppression
+✅ /home/runner/work/emv-app/emv-app/test/codelog_test.dart: entrées corrompues ignorées
+✅ /home/runner/work/emv-app/emv-app/test/codelog_test.dart: rapport PDF avec section codes relevés
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: référence d'une pièce et VIN, conservés par véhicule
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: vue agrandie, tout voir et plein écran
+✅ /home/runner/work/emv-app/emv-app/test/widget_test.dart: codes courants : adaptés au véhicule, sans P0000
+✅ /home/runner/work/emv-app/emv-app/test/plate_format_test.dart: SIV normalise casse, espaces et tirets
+✅ /home/runner/work/emv-app/emv-app/test/plate_format_test.dart: SIV refuse I, O, U, SS et 000
+✅ /home/runner/work/emv-app/emv-app/test/plate_format_test.dart: FNI formats valides
+✅ /home/runner/work/emv-app/emv-app/test/plate_format_test.dart: FNI départements invalides
+✅ /home/runner/work/emv-app/emv-app/test/plate_format_test.dart: messages d'erreur en français
+✅ /home/runner/work/emv-app/emv-app/test/codelog_test.dart: écran : ajout validé, autocomplétion, résolu, suppression
+✅ /home/runner/work/emv-app/emv-app/test/codelog_test.dart: fiche DTC : « Ajouter à mes codes » pour le véhicule courant
+✅ /home/runner/work/emv-app/emv-app/test/codelog_test.dart: onglet Diagnostic : tuile Mes codes relevés
+✅ /home/runner/work/emv-app/emv-app/test/maintenance_test.dart: carnet : persistance, tri, kilométrage et échéances
+✅ /home/runner/work/emv-app/emv-app/test/maintenance_test.dart: historique DTC : plus récent en tête, sans doublon, borné
+✅ /home/runner/work/emv-app/emv-app/test/maintenance_test.dart: rapport PDF généré avec police unicode
+✅ /home/runner/work/emv-app/emv-app/test/maintenance_test.dart: carnet : ajout d'une intervention via le formulaire
+::endgroup::
+
+🎉 208 tests passed, 1 skipped.

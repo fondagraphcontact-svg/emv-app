@@ -1,0 +1,17 @@
+
+::group::✅ Passing tests
+✅ 1-accueil
+✅ 2-voyants
+✅ 3-code
+✅ 4-vue
+✅ 4b-vue
+✅ 4c-plein
+✅ 4d-reference
+✅ 5-diagnostic
+✅ 6-carnet
+✅ 7-depenses
+✅ 8-controle
+✅ 9-assistant
+::endgroup::
+
+🎉 12 tests passed.
