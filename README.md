@@ -26,10 +26,10 @@ flutter run
 - `web/privacy.html` : politique de confidentialité, à garder identique sur le
   fond à `privacyText` dans `lib/screens/profile.dart`
 
-## Avant publication
+## Publication
 
-- Remplacer l'adresse provisoire `contactEmail` dans `lib/config.dart` et dans
-  `web/privacy.html`.
-- `plateBackendUrl` vide : seule l'identification par VIN est proposée. Avant
-  de renseigner cette adresse, mettre à jour les deux politiques de
-  confidentialité.
+- Fiche App Store : textes et captures dans `fiche-app-store/`, envoyés en brouillon par
+  le workflow Codemagic « Fiche App Store (brouillon) ». Rien n'est soumis à Apple.
+- Captures : `test/captures.dart`, lancé par le workflow GitHub « Captures ».
+- `plateBackendUrl` vide : seule l'identification par VIN est proposée. Avant de
+  renseigner cette adresse, mettre à jour les politiques de confidentialité.

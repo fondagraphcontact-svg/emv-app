@@ -1,0 +1,30 @@
+name: Captures
+on:
+  push:
+    branches: [publication]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - run: flutter pub get
+      - name: Analyse, tests et captures
+        run: |
+          set +e
+          mkdir -p sortie
+          flutter analyze --no-fatal-infos > sortie/analyse.txt 2>&1; echo "analyse $?" >> sortie/resultat.txt
+          flutter test > sortie/tests.txt 2>&1; echo "tests $?" >> sortie/resultat.txt
+          tail -c 60000 sortie/tests.txt > sortie/t && mv sortie/t sortie/tests.txt
+          flutter test test/captures.dart > sortie/captures.txt 2>&1; echo "captures $?" >> sortie/resultat.txt
+          cat sortie/resultat.txt
+      - name: Déposer sur la branche captures
+        run: |
+          git config user.name captures && git config user.email captures@users.noreply.github.com
+          git checkout -q --orphan captures && git rm -rfq --cached . && git add -f sortie
+          git commit -qm captures && git push -qf origin captures

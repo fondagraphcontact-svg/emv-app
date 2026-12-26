@@ -1,0 +1,16 @@
+{
+  "bundleId": "com.electromecaview.emv",
+  "version": "1.0.0",
+  "name": "Electro Meca View",
+  "subtitle": "Voyants, codes et entretien",
+  "promotionalText": "Un voyant s’allume ? Trouve ce qu’il veut dire, s’il faut s’arrêter et quoi vérifier. Sans connexion, sans compte, sans publicité.",
+  "keywords": "voiture,moto,mécanique,panne,OBD,diagnostic,tableau de bord,garage,carnet,contrôle technique,VIN",
+  "description": "Un voyant s’allume, un code s’affiche, un bruit t’inquiète ? Electro Meca View t’explique ta voiture ou ta moto avec des mots simples, même sans réseau.\n\nCOMPRENDRE UN PROBLÈME\n• 63 voyants expliqués, avec le niveau d’urgence : rouler, passer au garage ou s’arrêter\n• Plus de 1 000 codes défaut génériques : signification, causes possibles, vérifications\n• 33 guides pas à pas : réponds par oui ou par non pour cerner la panne\n• Un assistant qui cherche dans les fiches de l’app\n\nVOIR COMMENT C’EST FAIT\n• Des vues éclatées de la mécanique, selon ton véhicule\n• Touche une pièce pour savoir à quoi elle sert et quels signes montrent son usure\n\nSUIVRE SON VÉHICULE\n• 47 marques et plus de 900 modèles, voitures et motos\n• Carnet d’entretien avec rappels par date ou par kilométrage\n• Dépenses par catégorie et coût au kilomètre\n• Pré-contrôle technique : 116 points à cocher avant le rendez-vous\n• Un rapport PDF clair à montrer au garage\n\nRESPECT DE TES DONNÉES\n• Fonctionne hors ligne, sans compte et sans publicité\n• Tout reste sur ton iPhone\n\nLes contenus sont génériques et pédagogiques. L’app ne se connecte pas au véhicule et ne remplace ni la documentation du constructeur, ni l’avis d’un professionnel. Les marques sont citées uniquement pour identifier les véhicules ; l’app n’est affiliée à aucun constructeur.",
+  "copyright": "2026 Mohamed Angar",
+  "primaryCategory": "REFERENCE",
+  "secondaryCategory": "UTILITIES",
+  "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "reviewNotes": "Application d’information en français, utilisable hors ligne et sans compte. Aucun identifiant n’est nécessaire.\n\nParcours conseillé : accepter l’avertissement, chercher « Clio » dans l’onglet Véhicule et choisir un modèle. Puis : onglet Vues (toucher une pièce), onglet Diagnostic (code P0301, ou galerie des voyants), onglet Profil (carnet d’entretien, rapport PDF).\n\nL’app ne se connecte à aucun véhicule ni boîtier OBD : l’utilisateur saisit le code lu ailleurs. L’onglet Assistant est un moteur de recherche local dans les fiches de l’app ; il n’utilise ni service d’intelligence artificielle, ni réseau. Les noms de marques servent uniquement à identifier les véhicules.\n\nLes notifications servent aux rappels d’entretien créés par l’utilisateur. Aucun achat, aucune publicité, aucune donnée collectée.",
+  "supportUrl": "https://fondagraphcontact-svg.github.io/apps/emv/",
+  "privacyPolicyUrl": "https://fondagraphcontact-svg.github.io/apps/emv/confidentialite.html"
+}

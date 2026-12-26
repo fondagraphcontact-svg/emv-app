@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../config.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../maintenance/maintenance_screen.dart';
 import '../report/report_screen.dart';
@@ -17,7 +18,9 @@ import '../widgets/part_sheet.dart';
 const appVersion = '1.0.0';
 
 const legalText =
-    'Electro Meca View — application d\'information technique générique.\n\n'
+    'Electro Meca View : application d\'information technique générique.\n\n'
+    'Éditeur : Mohamed Angar, entrepreneur individuel, France. '
+    'Contact : $contactEmail\n\n'
     'Contenus : arborescence, vues schématiques et fiches de codes défaut '
     'rédigés par l\'éditeur. Les codes génériques suivent la structure publique '
     'SAE J2012 / ISO 15031-6. Aucune documentation, aucun dessin ni aucune '
@@ -43,6 +46,7 @@ const privacyText =
     'Rapport PDF et e-mails : générés sur l\'appareil et transmis par vos '
     'propres applications de partage.\n\n'
     'Notifications : rappels locaux, aucun serveur.\n\n'
+    'Version en ligne : $privacyUrl\n\n'
     'Contact : $contactEmail';
 
 class ProfileScreen extends StatelessWidget {
@@ -129,6 +133,26 @@ class ProfileScreen extends StatelessWidget {
           leading: const Icon(Icons.warning_amber_rounded),
           title: const Text('Avertissement'),
           onTap: () => showDisclaimer(context, firstLaunch: false),
+        ),
+        ListTile(
+          key: const Key('profile-support'),
+          leading: const Icon(Icons.help_outline),
+          title: const Text('Aide et contact'),
+          trailing: const Icon(Icons.open_in_new, size: 18),
+          onTap: () async {
+            final messenger = ScaffoldMessenger.of(context);
+            var ok = false;
+            try {
+              ok = await launchUrl(Uri.parse(supportUrl),
+                  mode: LaunchMode.externalApplication);
+            } catch (_) {
+              ok = false;
+            }
+            if (!ok) {
+              messenger.showSnackBar(const SnackBar(
+                  content: Text('Page indisponible : écrivez à $contactEmail')));
+            }
+          },
         ),
         ListTile(
           leading: const Icon(Icons.gavel),

@@ -3,8 +3,11 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-// Adresse provisoire : à remplacer par la boîte définitive avant publication.
-const contactEmail = 'contact@electromecaview.app';
+const contactEmail = 'fondagraph.contact@gmail.com';
+
+/// Page d'aide et politique de confidentialité en ligne (dépôt public `apps`).
+const supportUrl = 'https://fondagraphcontact-svg.github.io/apps/emv/';
+const privacyUrl = 'https://fondagraphcontact-svg.github.io/apps/emv/confidentialite.html';
 
 const metaAsset = 'assets/data/meta.json';
 

@@ -57,3 +57,15 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  fiche:
+    name: Fiche App Store (brouillon)
+    instance_type: mac_mini_m2
+    max_build_duration: 15
+    integrations:
+      app_store_connect: FondaGraph-ASC
+    environment:
+      node: 24
+    scripts:
+      - name: Remplir la fiche
+        script: node scripts/fiche.mjs
